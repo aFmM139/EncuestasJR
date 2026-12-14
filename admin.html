@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración · Proyecto Joven Rural</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="cargando">
+  <p id="aviso" role="alert"></p>
+  <div class="contenido panel">
+    <header class="barra">
+      <div>
+        <h1>Panel de administración</h1>
+        <p class="sub">Sesión de <strong id="nombre-usuario"></strong> · <a href="formulario.html">Llenar un formulario</a></p>
+      </div>
+      <button id="salir" type="button" class="secundario">Cerrar sesión</button>
+    </header>
+
+    <div class="filtros">
+      <label>Buscar <input id="f-texto" type="search" placeholder="Negocio, contacto, materia prima…"></label>
+      <label>Provincia <select id="f-provincia"></select></label>
+      <label>Técnico <select id="f-tecnico"></select></label>
+      <label>Tipo de espacio <select id="f-tipo"></select></label>
+      <label>Desde <input id="f-desde" type="date"></label>
+      <label>Hasta <input id="f-hasta" type="date"></label>
+    </div>
+    <div class="acciones">
+      <button id="actualizar" type="button">Actualizar</button>
+      <button id="descargar" type="button" class="secundario">Descargar CSV</button>
+      <button id="limpiar" type="button" class="secundario">Quitar filtros</button>
+    </div>
+    <p id="resumen" class="estado" role="status">Cargando respuestas…</p>
+
+    <div id="mapa" class="mapa"></div>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Fecha</th><th>Negocio</th><th>Cantón</th><th>Tipo</th><th>Técnico</th><th>Rueda de negocios</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+    <dialog id="detalle"></dialog>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

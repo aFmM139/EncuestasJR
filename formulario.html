@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario · Proyecto Joven Rural</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="cargando">
+  <p id="aviso" role="alert"></p>
+  <div class="contenido hoja">
+    <header>
+      <h1>Proyecto Joven Rural</h1>
+      <p class="sub">Levantamiento de empresas procesadoras, hoteles, restaurantes y cafeterías</p>
+      <p>Técnico: <strong id="nombre-usuario"></strong></p>
+      <button id="salir" type="button" class="secundario">Cerrar sesión</button>
+    </header>
+    <p id="estado-borrador" class="estado" role="status"></p>
+    <form id="formulario" novalidate></form>
+    <p id="estado-envio" class="estado" role="status"></p>
+    <section id="exito" hidden>
+      <h2>✅ Enviado correctamente</h2>
+      <p>La información y la foto quedaron guardadas.</p>
+      <button type="button" id="nuevo">Llenar otro formulario</button>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/borrador.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/envio.js"></script>
+  <script src="js/formulario.js"></script>
+</body>
+</html>

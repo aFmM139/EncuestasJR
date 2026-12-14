@@ -1,0 +1,34 @@
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Crear la configuración
+        run: node scripts/generar-config.js
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      - name: Reunir los archivos del sitio
+        run: |
+          mkdir _site
+          cp -r index.html formulario.html admin.html css js _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: despliegue
+        uses: actions/deploy-pages@v5

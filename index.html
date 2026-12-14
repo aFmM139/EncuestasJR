@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Proyecto Joven Rural</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="tarjeta">
+    <h1>Proyecto Joven Rural</h1>
+    <p class="sub">Levantamiento de espacios comerciales</p>
+    <form id="form-login">
+      <label for="correo">Correo</label>
+      <input id="correo" name="correo" type="email" autocomplete="username" required>
+      <label for="clave">Contraseña</label>
+      <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="aviso" role="alert"></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script>prepararLogin();</script>
+</body>
+</html>

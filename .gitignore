@@ -1,0 +1,14 @@
+.env
+js/config.js
+_site/
+__pycache__/
+
+# Datos personales
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.zip
+respaldos/
+datos_*.json
+foto_*.jpg
